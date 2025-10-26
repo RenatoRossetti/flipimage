@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+   
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="style.css">
+   <title>RenatoRossetti-PORTFÓLIO</title>
+</head>
+<body>
+
+   <div class="particulas"></div>
+
+   <nav class="navegacao">
+      <ul class="menu">
+         <li>
+            <a href="#inicio" class="menu_link">inicio</a>
+         </li>
+         <li>
+            <a href="#sobre" class="menu_link">sobre</a>
+         </li>
+         <li>
+            <a href="#projetos" class="menu_link">projetos</a>
+         </li>
+         <li>
+            <a href="#contato" class="menu_link">contato</a>
+         </li>
+
+      </ul>   
+
+   </nav>
+
+   <main id="inicio" class="cabecalho">      
+      <img src="img/renato_rossetti.jpeg" alt="foto de Renato Rossetti" class="foto_perfil"> 
+      <h1>Renato Rossetti</h1>
+      <p class="cabecalho_paragrafo">Desenvolvedor front End</p>
+   </main>
+
+   <section id="sobre" class="sobre">
+      <h2 class="sobre_titulo">SOBRE MIM</h2>
+      <div class="sobre_caixa">
+         <p class="sobre_paragrafo">
+            Sou estudante de Análise e Desenvolvimento de Sistemas, apaixonado por tecnologia e programação. Tenho interesse em desenvolvimento web e busco constantemente aprimorar minhas habilidades em linguagens e frameworks modernos.<br> Possuo experiência acadêmica e projetos práticos que envolvem HTML, CSS, JavaScript e Python, além de conhecimentos em bancos de dados e boas práticas de desenvolvimento.
+Meu objetivo é evoluir como desenvolvedor, contribuir em projetos inovadores e transformar ideias em soluções digitais eficientes.</p>
+      </div>
+   </section>
+
+   <section id="projetos" class="projetos">
+      <h2 class="projetos_titulo">MEUS PROJETOS</h2>
+      <div class="projetos_caixa">
+         
+         <div class="projetos_card">
+            <img src="img/signos 2.png" alt="descubra o signo" class="projetos_imagem">
+            <div class="caixa_textos_projetos">
+               <h3 class="info_projetos">Seu signo</h3>
+               <p class="descricao_projetos">chega de ter duvida sobre os signos, digite a sua data de nascimento que eu te informo o seu signo!</p>
+            </div>      
+         </div>
+
+         <div class="projetos_card">
+            <img src="img/carrossel de imagens.png" alt="Carrossel de Imagens" class="projetos_imagem">
+            <div class="caixa_textos_projetos">
+               <h3 class="info_projetos">Carrossel</h3>
+               <p class="descricao_projetos">Projeto para vizualizar imagens.. utilizando javascript e css</p>
+            </div>      
+         </div>
+
+         <div class="projetos_card">
+            <img src="IMG/jogo da velha.png" alt="Jogo da Velha" class="projetos_imagem">
+            <div class="caixa_textos_projetos">   
+               <h3 class="info_projetos">Jogo da Velha</h3>
+               <p class="descricao_projetos">Projeto em javascript para uma partida de "jogo da velha"!!! </p>
+            </div>
+         </div>
+
+      </div>
+
+   </section>
+
+   <section id="contato" class="contato">
+      <h2 class="contato_titulo">Entre em Contato</h2>
+      <form class="formulario_contato" id="formulario" onsubmit="enviarWhats(event)">
+         <div class="nome_formulario">
+            <input placeholder="nome" class="campo_formulario" id="nome">
+         </div>
+
+         <div class="grupo_formulario">
+            <textarea placeholder="Digite sua mensagem" class="campo_formulario" rows=4 id="mensagem"></textarea>
+         </div> 
+         <button type="submit" class="botao_formulario">Enviar Whatsapp</button>  
+      </form>
+
+   </section>
+   <script>
+   function enviarWhats(event){
+      event.preventDefault()
+   
+
+       const nome = document.getElementById('nome').value;
+       const mensagem = document.getElementById('mensagem').value;
+       const telefone = '5519997286418'
+
+       const texto = `Olá! Me chamo ${nome}, ${mensagem}`;
+       const msgFormatada=encodeURIComponent(texto);
+
+       const url = `https://wa.me/${telefone}?text=${msgFormatada}`;
+
+       console.log(url)
+
+       window.open(url,'_blank')
+   }
+   </script>
+</body>
+
+</html>   
